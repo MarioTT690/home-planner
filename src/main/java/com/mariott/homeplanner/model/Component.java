@@ -4,16 +4,20 @@ public class Component {
 
 	private long id;
 	private String name;
+	private String brand;
+	private String model;
 	private Category category;
 	private ComponentStatus status;
-	private double price;
+	private Double price;
 	
 	public Component() {
 		
 	}
-	public Component(long id, String name, Category category, ComponentStatus status, double price) {
+	public Component(long id, String name,String brand, String model, Category category,ComponentStatus status, Double price) {
 		this.id=id;
 		this.name=name;
+		this.brand=brand;
+		this.model=model;
 		this.category=category;
 		this.status=status;
 		this.price=price;
@@ -33,6 +37,20 @@ public class Component {
 		this.name=name;
 	}
 	
+	public String getBrand() {
+		return this.brand;
+	}
+	public void setBrand(String brand) {
+		this.brand=brand;
+	}
+	
+	public String getModel() {
+		return this.model;
+	}
+	public void setModel(String model) {
+		this.model=model;
+	}
+	
 	public Category getCategory() {
 		return this.category;
 	}
@@ -47,10 +65,10 @@ public class Component {
 		this.status=status;
 	}
 	
-	public double getPrice() {
+	public Double getPrice() {
 		return this.price;
 	}
-	public void setPrice(double price) {
+	public void setPrice(Double price) {
 		this.price=price;
 	}
 	
