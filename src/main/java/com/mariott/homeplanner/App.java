@@ -12,7 +12,7 @@ public class App {
 		ComponentService componentService = new ComponentService();
 		
 		
-		Javalin app=Javalin.create().start(7070);
+		Javalin app=Javalin.create(config -> {config.staticFiles.add("/public");}).start(7070);
 		app.get("/components", ctx -> ctx.json(componentService.getAllComponents()));
 		app.get("/budget", ctx -> ctx.json(componentService.calculateTotalCost()));
 		app.post("/components", ctx -> {
