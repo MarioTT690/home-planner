@@ -1,5 +1,6 @@
 package com.mariott.homeplanner;
 
+import com.mariott.homeplanner.model.Component;
 import com.mariott.homeplanner.service.ComponentService;
 
 import io.javalin.Javalin;
@@ -14,6 +15,11 @@ public class App {
 		Javalin app=Javalin.create().start(7070);
 		app.get("/components", ctx -> ctx.json(componentService.getAllComponents()));
 		app.get("/budget", ctx -> ctx.json(componentService.calculateTotalCost()));
+		app.post("/components", ctx -> {
+			Component component= ctx.bodyAsClass(Component.class);
+			componentService.addComponent(component);
+			ctx.status(201).json(component);
+			});
 		
 	}
 

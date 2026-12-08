@@ -9,18 +9,20 @@ import com.mariott.homeplanner.model.ComponentStatus;
 
 public class ComponentService {
 
-	List<Component> componentStorage;
+	private List<Component> componentStorage;
+	private long nextId=1;
+	
 	
 	public ComponentService() {
 		componentStorage = new ArrayList<Component>();
-		Component router = new Component(1,"Router", "Asus", "RT-N12E", Category.NETWORK, ComponentStatus.IDEA, 27.00 );
-		Component networkSwitch = new Component(2,"Switch", "TP-Link", "TL-SG105", Category.NETWORK, ComponentStatus.PLANNED, 16.11);
-		Component modem = new Component(3,"Modem", "UniFi", "UniFi 5G MAX", Category.NETWORK, ComponentStatus.INSTALLED, 359.00);
+		Component router = new Component(0,"Router", "Asus", "RT-N12E", Category.NETWORK, ComponentStatus.IDEA, 27.00 );
+		Component networkSwitch = new Component(0,"Switch", "TP-Link", "TL-SG105", Category.NETWORK, ComponentStatus.PLANNED, 16.11);
+		Component modem = new Component(0,"Modem", "UniFi", "UniFi 5G MAX", Category.NETWORK, ComponentStatus.INSTALLED, 359.00);
 		
 		
-		componentStorage.add(router);
-		componentStorage.add(networkSwitch);
-		componentStorage.add(modem);
+		addComponent(router);
+		addComponent(networkSwitch);
+		addComponent(modem);
 	}
 	
 	public List<Component> getAllComponents(){
@@ -35,5 +37,11 @@ public class ComponentService {
 			}
 		}
 		return totalCost;
+	}
+	public Component addComponent(Component component) {
+		component.setId(nextId);
+		nextId++;
+		componentStorage.add(component);
+		return component;
 	}
 }
