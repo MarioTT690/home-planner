@@ -9,11 +9,14 @@ public class Component {
 	private Category category;
 	private ComponentStatus status;
 	private Double price;
+	private int x;
+	private int y;
+	
 	
 	public Component() {
 		
 	}
-	public Component(long id, String name,String brand, String model, Category category,ComponentStatus status, Double price) {
+	public Component(long id, String name,String brand, String model, Category category,ComponentStatus status, Double price, int x, int y) {
 		this.id=id;
 		this.name=name;
 		this.brand=brand;
@@ -21,6 +24,8 @@ public class Component {
 		this.category=category;
 		this.status=status;
 		this.price=price;
+		this.x=x;
+		this.y=y;
 	}
 	
 	public long getId() {
@@ -70,6 +75,20 @@ public class Component {
 	}
 	public void setPrice(Double price) {
 		this.price=price;
+	}
+	
+	public int getX() {
+		return this.x;
+	}
+	public void setX(int x) {
+		this.x = x;
+	}
+	
+	public int getY() {
+		return this.y;
+	}
+	public void setY(int y) {
+		this.y = y;
 	}
 	
 }

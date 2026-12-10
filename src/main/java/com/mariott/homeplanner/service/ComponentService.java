@@ -15,9 +15,9 @@ public class ComponentService {
 	
 	public ComponentService() {
 		componentStorage = new ArrayList<Component>();
-		Component router = new Component(0,"Router", "Asus", "RT-N12E", Category.NETWORK, ComponentStatus.IDEA, 27.00 );
-		Component networkSwitch = new Component(0,"Switch", "TP-Link", "TL-SG105", Category.NETWORK, ComponentStatus.PLANNED, 16.11);
-		Component modem = new Component(0,"Modem", "UniFi", "UniFi 5G MAX", Category.NETWORK, ComponentStatus.INSTALLED, 359.00);
+		Component router = new Component(0,"Router", "Asus", "RT-N12E", Category.NETWORK, ComponentStatus.IDEA, 27.00,0,0 );
+		Component networkSwitch = new Component(0,"Switch", "TP-Link", "TL-SG105", Category.NETWORK, ComponentStatus.PLANNED, 16.11,0,0);
+		Component modem = new Component(0,"Modem", "UniFi", "UniFi 5G MAX", Category.NETWORK, ComponentStatus.INSTALLED, 359.00,0,0);
 		
 		
 		addComponent(router);
@@ -43,5 +43,16 @@ public class ComponentService {
 		nextId++;
 		componentStorage.add(component);
 		return component;
+	}
+	
+	public void updatePosition(long id, int x, int y){
+		for(Component c:componentStorage) {
+			if(c.getId()==id) {
+				c.setX(x);
+				c.setY(y);
+				return;
+			}
+			
+		}
 	}
 }
