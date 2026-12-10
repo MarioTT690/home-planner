@@ -1,0 +1,21 @@
+.Space-Container{
+    display: flex;
+    height: 100vh;
+    background-color: black;
+}
+.canvas-area{
+    flex: 1;
+    background-color: pink;
+}
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    width: 280px;
+    background-color: aqua;
+}
+#components-form{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: rebeccapurple;
+}

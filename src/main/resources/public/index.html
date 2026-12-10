@@ -5,6 +5,9 @@
 	<title>Home Planner</title>
 </head>
 <body>
+	<!--HTML app-->
+	<div class="Space-Container">
+	<aside class="sidebar">
 	<header><h1>Home Planner</h1></header>
 	<span id="budget"></span>
 	<form id="components-form">
@@ -25,12 +28,14 @@
 		<input id="price" type="number" step="0.01" placeholder="0.00">
 	<button type="submit">SAVE</button>
 	</form>
-	<div id="devices">
+	</aside>
+	<main class="canvas-area">
+		<div id="devices">
 	</div>
+	</main>
+	</div>
+	<!--JavaScript-->
+	<script src="app.js"></script>
 
-	<script src="app.js">
-
-
-	</script>
 </body>
 </html>
