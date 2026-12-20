@@ -1,21 +1,39 @@
-.Space-Container{
+.Space-Container {
     display: flex;
     height: 100vh;
     background-color: black;
 }
-.canvas-area{
+
+.canvas-area {
     flex: 1;
     background-color: pink;
 }
-.sidebar{
+
+.sidebar {
     display: flex;
     flex-direction: column;
     width: 280px;
     background-color: aqua;
 }
-#components-form{
+
+#components-form {
     display: flex;
     flex-direction: column;
     gap: 8px;
     background-color: rebeccapurple;
+}
+
+.device-card {
+    background-color: darkcyan;
+    position: absolute;
+    padding: 35px;
+    cursor: grab;
+    user-select: none;
+
+}
+
+#devices {
+    width: 100%;
+    height: 100%;
+    position: relative;
 }
