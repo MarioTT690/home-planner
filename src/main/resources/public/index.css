@@ -24,7 +24,10 @@
 }
 
 .device-card {
-    background-color: darkcyan;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: none;
     position: absolute;
     padding: 35px;
     cursor: grab;

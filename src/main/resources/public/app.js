@@ -1,3 +1,22 @@
+function getDeviceImage(device) {
+    if (device.image !== null) {
+        return device.image
+    } else {
+        switch (device.type) {
+            case "ROUTER":
+                return "/images/generic_router.svg"
+            case "SWITCH":
+                return "/images/generic_switch.svg"
+            case "MODEM":
+                return "/images/generic_modem.svg"
+            default:
+                return "/images/generic_other.svg"
+
+
+        }
+    }
+}
+
 async function refreshScreen() {
     const response = await fetch("/budget")
     const total = await response.json()
@@ -12,11 +31,21 @@ async function refreshScreen() {
         /*container.innerHTML += "<p>" + element.name + "</p>",*/
         const deviceElement = document.createElement("div");
         deviceElement.className = "device-card";
-        deviceElement.textContent = element.name;
         deviceElement.style.left = element.x + "px";
         deviceElement.style.top = element.y + "px";
         deviceElement.dataset.id = element.id;
         container.appendChild(deviceElement);
+        let img = document.createElement("img");
+        img.src = getDeviceImage(element);
+        img.alt = element.name;
+        img.draggable = false;
+        img.style.width = "64px";
+        deviceElement.appendChild(img);
+        const label = document.createElement("div");
+        label.textContent = element.name;
+        deviceElement.appendChild(label)
+
+
 
         deviceElement.addEventListener("pointerdown", e => {
             const rectangle = deviceElement.getBoundingClientRect();
