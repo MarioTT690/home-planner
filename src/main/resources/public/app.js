@@ -46,8 +46,9 @@ document.getElementById("components-form").addEventListener("submit", async (e) 
         price: (document.getElementById("price").value == "") ? null : parseFloat(document.getElementById("price").value)
     }
     await fetch("/components", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(newComponent)
-
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newComponent)
     });
 
     await refreshScreen()
@@ -67,6 +68,18 @@ document.addEventListener("pointermove", e => {
 
 });
 
-document.addEventListener("pointerup", e => {
+document.addEventListener("pointerup", async (e) => {
+    if (draggingCard === null) {
+        return;
+    }
+    const id = draggingCard.dataset.id;
+    const x_coordinate_persistance = parseInt(draggingCard.style.left);
+    const y_coordinate_persistance = parseInt(draggingCard.style.top);
+
     draggingCard = null;
+    await fetch("/components/" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ x: x_coordinate_persistance, y: y_coordinate_persistance })
+    });
 });
