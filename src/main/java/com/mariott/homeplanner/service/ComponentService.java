@@ -6,6 +6,7 @@ import java.util.List;
 import com.mariott.homeplanner.model.Category;
 import com.mariott.homeplanner.model.Component;
 import com.mariott.homeplanner.model.ComponentStatus;
+import com.mariott.homeplanner.model.DeviceType;
 
 public class ComponentService {
 
@@ -15,9 +16,9 @@ public class ComponentService {
 	
 	public ComponentService() {
 		componentStorage = new ArrayList<Component>();
-		Component router = new Component(0,"Router", "Asus", "RT-N12E", Category.NETWORK, ComponentStatus.IDEA, 27.00,0,0 );
-		Component networkSwitch = new Component(0,"Switch", "TP-Link", "TL-SG105", Category.NETWORK, ComponentStatus.PLANNED, 16.11,0,0);
-		Component modem = new Component(0,"Modem", "UniFi", "UniFi 5G MAX", Category.NETWORK, ComponentStatus.INSTALLED, 359.00,0,0);
+		Component router = new Component(0,"Router", "Asus", "RT-N12E", Category.NETWORK, ComponentStatus.IDEA, 27.00,0,0, DeviceType.ROUTER, null );
+		Component networkSwitch = new Component(0,"Switch", "TP-Link", "TL-SG105", Category.NETWORK, ComponentStatus.PLANNED, 16.11,0,0, DeviceType.SWITCH, null);
+		Component modem = new Component(0,"Modem", "UniFi", "UniFi 5G MAX", Category.NETWORK, ComponentStatus.INSTALLED, 359.00,0,0, DeviceType.MODEM, null);
 		
 		
 		addComponent(router);

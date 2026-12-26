@@ -11,12 +11,15 @@ public class Component {
 	private Double price;
 	private int x;
 	private int y;
+	private DeviceType type;
+	private String image;
 	
 	
 	public Component() {
 		
 	}
-	public Component(long id, String name,String brand, String model, Category category,ComponentStatus status, Double price, int x, int y) {
+	
+	public Component(long id, String name,String brand, String model, Category category,ComponentStatus status, Double price, int x, int y, DeviceType type, String image) {
 		this.id=id;
 		this.name=name;
 		this.brand=brand;
@@ -26,8 +29,10 @@ public class Component {
 		this.price=price;
 		this.x=x;
 		this.y=y;
+		this.type=type;
+		
 	}
-	
+	/*Getters & Setters*/
 	public long getId() {
 		return this.id;
 	}
@@ -89,6 +94,20 @@ public class Component {
 	}
 	public void setY(int y) {
 		this.y = y;
+	}
+	
+	public DeviceType getType() {
+		return this.type;
+	}
+	public void setType(DeviceType type) {
+		this.type=type;
+	}
+	
+	public String getImage() {
+		return this.image;
+	}
+	public void setImage(String image) {
+		this.image=image;
 	}
 	
 }
