@@ -1,0 +1,29 @@
+[
+    {
+        "category": "NETWORK",
+        "type": "ROUTER",
+        "brand": "Asus",
+        "model": "RT-N12E",
+        "name": "Router",
+        "price": 27.00,
+        "image": null
+    },
+    {
+        "category": "NETWORK",
+        "type": "SWITCH",
+        "brand": "TP-Link",
+        "model": "TL-SG108",
+        "name": "Switch",
+        "price": 24.99,
+        "image": null
+    },
+    {
+        "category": "NETWORK",
+        "type": "MODEM",
+        "brand": "Motorola",
+        "model": "MB8611",
+        "name": "Modem",
+        "price": 142.00,
+        "image": null
+    }
+]

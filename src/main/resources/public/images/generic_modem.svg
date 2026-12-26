@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Chassis -->
+  <rect x="14" y="48" width="100" height="60" rx="10" fill="#CBD5E1"/>
+  <!-- Bottom trim -->
+  <path d="M14 96 H114 V98 A10 10 0 0 1 104 108 H24 A10 10 0 0 1 14 98 Z" fill="#64748B"/>
+  <!-- Feet -->
+  <rect x="24" y="108" width="16" height="6" rx="3" fill="#475569"/>
+  <rect x="88" y="108" width="16" height="6" rx="3" fill="#475569"/>
+
+  <!-- Ventilation slots on right side -->
+  <g fill="#94A3B8">
+    <rect x="76" y="62" width="24" height="4" rx="2"/>
+    <rect x="76" y="70" width="24" height="4" rx="2"/>
+    <rect x="76" y="78" width="24" height="4" rx="2"/>
+  </g>
+
+  <!-- Coax/Power accent & vertical status LEDs -->
+  <circle cx="34" cy="72" r="9" fill="#64748B"/>
+  <circle cx="34" cy="72" r="4.5" fill="#334155"/>
+
+  <circle cx="56" cy="64" r="3.5" fill="#10B981"/>
+  <circle cx="56" cy="76" r="3.5" fill="#10B981"/>
+  <circle cx="56" cy="88" r="3.5" fill="#10B981"/>
+</svg>
